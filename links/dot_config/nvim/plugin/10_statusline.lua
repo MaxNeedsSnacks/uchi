@@ -67,7 +67,9 @@ statusline.setup({
 	content = {
 		active = function()
 			local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
-			local git = statusline.section_git({ trunc_width = 40 })
+			-- branch name, or truncated SHA when detached (as in a jj repo)
+			local head = vim.b.gitsigns_head
+			local git = head and (" " .. head) or ""
 			local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
 			local lsp = statusline.section_lsp({ trunc_width = 75 })
 			local search = statusline.section_searchcount({ trunc_width = 75 })

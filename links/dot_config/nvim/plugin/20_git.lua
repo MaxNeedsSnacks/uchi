@@ -1,34 +1,32 @@
 vim.pack.add({
-	"https://tangled.org/nvim-mini.org/mini.nvim",
-})
-
--- branch and status for the statusline, plus the `:Git` command
-require("mini.git").setup()
-
--- change markers and hunk actions, compared against git's index
-require("mini.diff").setup({
-	view = {
-		-- i prefer gutter lines to symbols (which are used by diagnostics already anyways)
-		style = "sign",
-		signs = { add = "▎", change = "▎", delete = "▁" },
-	},
-})
-
-vim.keymap.set("n", "<leader>go", function()
-	if not MiniDiff.get_buf_data(0) then
-		vim.notify("git: no diff for this buffer", vim.log.levels.WARN)
-		return
-	end
-	MiniDiff.toggle_overlay(0)
-end, { desc = "toggle diff overlay" })
-
--- gitsigns is here only for the blame text on the cursor line
--- i wish mini was able to do this as well but it can't iirc so
-vim.pack.add({
 	"https://github.com/lewis6991/gitsigns.nvim",
 })
 
-require("gitsigns").setup({
-	signcolumn = false,
+local gitsigns = require("gitsigns")
+
+gitsigns.setup({
+	-- i prefer gutter lines to symbols (which are used by diagnostics already anyways)
+	signs = {
+		add = { text = "▎" },
+		change = { text = "▎" },
+		changedelete = { text = "▎" },
+		untracked = { text = "▎" },
+		delete = { text = "▁" },
+		topdelete = { text = "▔" },
+	},
 	current_line_blame = true,
+
+	on_attach = function(buf)
+		local key = function(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
+
+		key("n", "]h", function() gitsigns.nav_hunk("next") end, "next hunk")
+		key("n", "[h", function() gitsigns.nav_hunk("prev") end, "previous hunk")
+		key("n", "]H", function() gitsigns.nav_hunk("last") end, "last hunk")
+		key("n", "[H", function() gitsigns.nav_hunk("first") end, "first hunk")
+
+		key("n", "gH", gitsigns.reset_hunk, "reset hunk")
+		key("x", "gH", function() gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end, "reset selected")
+		key("n", "<leader>go", gitsigns.preview_hunk_inline, "show hunk changes inline")
+		key({ "o", "x" }, "ih", gitsigns.select_hunk, "inside hunk")
+	end,
 })

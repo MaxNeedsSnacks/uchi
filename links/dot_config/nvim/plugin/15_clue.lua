@@ -60,5 +60,5 @@ clue.setup({
 		clue.gen_clues.registers(),
 		textobject_clues,
 	},
-	window = { delay = 300 },
+	window = { delay = 300, config = { width = "auto", row = "auto", col = "auto" } },
 })
