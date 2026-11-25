@@ -4,6 +4,7 @@ vim.pack.add({
 
 -- keep expanding this list as i force myself to use even more programming languages
 require("nvim-treesitter").install({
+	"astro",
 	"bash",
 	"cpp",
 	"css",
@@ -16,10 +17,12 @@ require("nvim-treesitter").install({
 	"python",
 	"regex",
 	"rust",
+	"scss",
 	"toml",
 	"tsx",
 	"typescript",
 	"typst",
+	"vue",
 	"yaml",
 })
 

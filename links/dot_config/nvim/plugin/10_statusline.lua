@@ -62,7 +62,6 @@ end
 -- TODO:
 -- - change the way git changes are displayed
 -- - maybe remove the LSP icon? or at least the ++, it's annoying
--- - display diagnostics with dots instead of "W7" again
 statusline.setup({
 	content = {
 		active = function()
@@ -70,7 +69,17 @@ statusline.setup({
 			-- branch name, or truncated SHA when detached (as in a jj repo)
 			local head = vim.b.gitsigns_head
 			local git = head and (" " .. head) or ""
-			local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
+			local dot = "\u{f111} "
+			local diagnostics = statusline.section_diagnostics({
+				trunc_width = 75,
+				icon = "",
+				signs = {
+					ERROR = "%#DiagnosticError#" .. dot,
+					WARN = "%#DiagnosticWarn#" .. dot,
+					INFO = "%#DiagnosticInfo#" .. dot,
+					HINT = "%#DiagnosticHint#" .. dot,
+				},
+			})
 			local lsp = statusline.section_lsp({ trunc_width = 75 })
 			local search = statusline.section_searchcount({ trunc_width = 75 })
 

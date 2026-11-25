@@ -13,30 +13,6 @@ require("mason-lspconfig").setup({
 -- installed outside mason so they match the local toolchains
 vim.lsp.enable({ "rust_analyzer", "clangd" })
 
-vim.diagnostic.config({
-	virtual_text = {
-		current_line = false,
-		source = "if_many",
-	},
-	virtual_lines = { current_line = true },
-	severity_sort = true,
-	signs = {
-		--        text = {
-		--            [vim.diagnostic.severity.ERROR] = "",
-		--            [vim.diagnostic.severity.WARN] = "",
-		--            [vim.diagnostic.severity.INFO] = "",
-		--            [vim.diagnostic.severity.HINT] = ""
-		--        },
-		numhl = {
-			[vim.diagnostic.severity.ERROR] = "DiagnosticError",
-			[vim.diagnostic.severity.WARN] = "DiagnosticWarn",
-		},
-	},
-})
-
-vim.keymap.set("n", "<leader>d", function() Snacks.picker.diagnostics_buffer() end, { desc = "file diagnostics" })
-vim.keymap.set("n", "<leader>D", function() Snacks.picker.diagnostics() end, { desc = "project diagnostics" })
-
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
 		local map = function(lhs, rhs, desc) vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc }) end
