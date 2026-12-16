@@ -68,6 +68,13 @@
   "load_direnv": "shell_hook",
   "format_on_save": "on",
   "lsp": {
+    "fsautocomplete": {
+      "binary": {
+        "enable_auto_updates": true,
+        "allow_binary_download": true
+      },
+      "enable_lsp_tasks": true
+    },
     "lua-language-server": {
       "binary": {
         "allow_binary_download": true
@@ -115,6 +122,7 @@
     },
     "astro-language-server": {
       "binary": {
+        "enable_auto_updates": true,
         "allow_binary_download": true,
       },
       "enable_lsp_tasks": true,
@@ -127,6 +135,7 @@
     },
     "vtsls": {
       "binary": {
+        "enable_auto_updates": true,
         "allow_binary_download": true,
       },
       "enable_lsp_tasks": true,
@@ -157,6 +166,7 @@
     },
     "package-version-server": {
       "binary": {
+        "enable_auto_updates": true,
         "allow_binary_download": true,
       },
       "enable_lsp_tasks": true,

@@ -36,12 +36,6 @@ map({ "n", "o", "x" }, "Ö", "{", { remap = true })
 map({ "n", "o", "x" }, "Ä", "}", { remap = true })
 
 -- yank goes to primary system clipboard, <leader>p to paste from it
-vim.api.nvim_create_autocmd("TextYankPost", {
-	callback = function()
-		local e = vim.v.event
-		if e.operator == "y" and e.regname == "" then
-			vim.fn.setreg("+", e.regcontents, e.regtype)
-		end
-	end,
-})
-map({ "n", "x" }, "<leader>p", '"+p')
+map({ "n", "v", "x" }, "<leader>y", '"+y')
+map({ "n", "v", "x" }, "<leader>d", '"+d')
+map({ "n", "v", "x" }, "<leader>p", '"+p')

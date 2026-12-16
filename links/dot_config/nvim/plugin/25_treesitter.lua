@@ -33,6 +33,10 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 
-		vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		-- without an indents query the indentexpr returns 0 and overrides autoindent 🙃
+		local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+		if vim.treesitter.query.get(lang or "", "indents") then
+			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
 	end,
 })
