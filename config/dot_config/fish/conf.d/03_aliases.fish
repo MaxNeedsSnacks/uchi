@@ -4,7 +4,7 @@ status is-interactive; and begin
     abbr --add -- vim nvim
 
     # Aliases
-    alias eza 'eza --icons auto --group --group-directories-first --header'
+    alias eza 'eza --icons auto --hyperlink auto --group --group-directories-first --header'
     alias la 'eza -a'
     alias ll 'eza -l'
     alias lla 'eza -la'
