@@ -1,5 +1,10 @@
 cask_args require_sha: true
 
+# --- IMPORTANT: homebrew taps ---
+# redirects be damned!!!
+tap "tangled/tap", "https://knot1.tangled.sh/did:plc:oakhh4jw7o2dan4bjp26j7mg/", trusted: { formulae: ["tangled"] }
+tap "max/local", trusted: true
+
 # --- IMPORTANT: bootstrap! ---
 brew "chezmoi"
 brew "just"
@@ -29,11 +34,11 @@ brew "inetutils"
 brew "mosh"
 brew "max/local/pinentry-touchid" # own formula; bootstrapped by our local tap
 
-# --- jdks ---
-cask "temurin@25"
-cask "temurin@21"
-cask "temurin@17"
-cask "zulu@8"
+# --- IMPORTANT: vcs --
+brew "git"
+brew "git-lfs"
+brew "jj"
+brew "difftastic"
 
 # --- better coreutils ---
 brew "dust"
@@ -64,16 +69,19 @@ brew "pam-reattach"
 brew "zellij"
 brew "yt-dlp"
 
+# --- vcs 2: tui boogaloo ---
+brew "gh"
+brew "tangled/tap/tangled"
+
 # --- languages / frameworks ---
 brew "mise" # okay i guess mise is pretty cool
 brew "rustup" # required, might move to mise tho
 
-# --- vcs --
-brew "git"
-brew "git-lfs"
-brew "gh"
-brew "jj"
-brew "difftastic"
+# --- jdks ---
+cask "temurin@25"
+cask "temurin@21"
+cask "temurin@17"
+cask "zulu@8"
 
 # --- neovim ---
 brew "neovim"
@@ -95,6 +103,7 @@ cask "font-raleway"
 
 # --- apps: everywhere ---
 cask "ghostty"
+cask "rex-app"
 cask "vscodium"
 cask "gram"
 cask "zen"
